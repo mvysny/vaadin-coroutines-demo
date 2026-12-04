@@ -15,8 +15,9 @@ Requires JDK 21+. All commands run via the Gradle wrapper.
 - Run all tests: `./gradlew test`.
 - Run a single test class: `./gradlew test --tests 'org.test.MyUITest'`.
 - Run a single test method: `./gradlew test --tests 'org.test.MyUITest.error handler'` (backticked method names need the literal spaces, quoted).
-- Production build (bundles frontend, needed for Docker image and `build/distributions/app.tar`): `./gradlew -Pvaadin.productionMode build`. This is what CI and the Dockerfile run.
+- Production build (bundles frontend, needed for Docker image and `build/distributions/vaadin-coroutines-demo.tar`): `./gradlew -Pvaadin.productionMode build`. This is what CI and the Dockerfile run. A production build writes `src/main/bundles/prod.bundle`; it isn't committed.
 - Docker: `docker build -t test/vaadin-coroutines-demo:latest .` then `docker run --rm -ti -p8080:8080 test/vaadin-coroutines-demo`.
+- Deployed on [v-herd.app](https://mvysny.github.io/shepherd-traefik/user/), whose Heroku Gradle buildpack runs `./gradlew stage` (production mode is keyed on that task name, see `build.gradle.kts`) and then starts the `Procfile` line; `system.properties` picks the JDK. The Dockerfile is ignored there. The `Procfile`'s `-Xmx200m` assumes the project's 256 MB memory limit; `settings.gradle.kts` fixes the install path the `Procfile` names.
 - Hit the REST endpoints directly: `curl http://localhost:8080/rest`, `/rest/tickets/available`, `POST /rest/tickets/purchase`.
 
 Dependency versions live in `gradle/libs.versions.toml` (version catalog). Bumping Vaadin/Kotlin/Karibu goes there, not in `build.gradle.kts`.
