@@ -18,23 +18,28 @@ import jakarta.servlet.http.HttpServletResponse
     asyncSupported = false
 )
 class MyRestServlet : HttpServlet() {
-    val javalin: JavalinServlet = Javalin.createStandalone()
-        .get("/rest") { ctx -> ctx.result("Hello!") }
-        .get("/rest/tickets/available") { ctx ->
-            Thread.sleep(serviceDurationMs) // simulate delay
-            ctx.result("25")
-        }
-        .post("/rest/tickets/purchase") { _ ->
-            Thread.sleep(serviceDurationMs) // simulate delay
-            println(
-                """
-            ===================
-            PURCHASED
-            ===================
-        """.trimIndent()
-            )
-        }
-        .javalinServlet()
+    // Not Javalin.javalinServlet(): with Jetty websockets on the classpath it returns
+    // Javalin's websocket servlet, which only works once Jetty's container has initialized it.
+    val javalin = JavalinServlet(Javalin.create { config ->
+        // We never start Javalin's own Jetty, so it would warn "you never started it" after 5s.
+        config.startup.startupWatcherEnabled = false
+        config.routes
+            .get("/rest") { ctx -> ctx.result("Hello!") }
+            .get("/rest/tickets/available") { ctx ->
+                Thread.sleep(serviceDurationMs) // simulate delay
+                ctx.result("25")
+            }
+            .post("/rest/tickets/purchase") { _ ->
+                Thread.sleep(serviceDurationMs) // simulate delay
+                println(
+                    """
+                ===================
+                PURCHASED
+                ===================
+            """.trimIndent()
+                )
+            }
+    }.unsafe)
 
     override fun service(req: HttpServletRequest, resp: HttpServletResponse) {
         javalin.service(req, resp)

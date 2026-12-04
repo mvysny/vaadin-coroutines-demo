@@ -82,7 +82,7 @@ class MyUITest {
         // now the coroutine submitted the HTTP request and suspended. We need to wait for the outcome of
         // the HTTP call, then run the UI queue again. retry() runs the event queue.
         retry(true) {
-            expectNotifications("Internal error: java.lang.IllegalStateException: Request http://localhost:23442/rest/non-existing POST failed with 404: Not Found")
+            expectNotifications("Internal error: java.lang.IllegalStateException: Request http://localhost:23442/rest/non-existing POST failed with 404: Endpoint POST /rest/non-existing not found")
         }
     }
 }
