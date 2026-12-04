@@ -9,7 +9,7 @@ blogpost for explanation of the ideas behind this project.
 Uses [Karibu-DSL](https://github.com/mvysny/karibu-dsl).
 For more information on Vaadin please see [Vaadin Documentation](https://vaadin.com/docs/latest/).
 
-See [Online demo](https://v-herd.eu/vaadin-coroutines-demo/) for quick demo.
+See [Online demo](https://vaadin-coroutines-demo.v-herd.app/) for quick demo.
 
 # Getting Started
 
