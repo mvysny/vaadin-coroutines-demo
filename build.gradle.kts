@@ -43,7 +43,6 @@ dependencies {
     implementation(libs.javalin) {
         exclude(group = "org.eclipse.jetty")
         exclude(group = "org.eclipse.jetty.websocket")
-        exclude(group = "com.fasterxml.jackson.core")
     }
 
     testImplementation(libs.junit)
